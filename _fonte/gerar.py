@@ -5,7 +5,7 @@ Uso: python3 _fonte/gerar.py   (rodar na raiz do repositório)
 import os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '40'  # versão dos arquivos estáticos (cache)
+V = '41'  # versão dos arquivos estáticos (cache)
 
 WA = '553141123690'
 def wa(text): return 'https://wa.me/%s?text=%s' % (WA, urllib.parse.quote(text))
@@ -122,6 +122,8 @@ def tab(i, label, body, selected=False):
         <div class="tab-panel" id="panel-%d" role="tabpanel" aria-labelledby="tab-%d"%s>%s</div>''' % (
         i, i, 'true' if selected else 'false', label, CHEV, i, i, '' if selected else ' hidden', body)
 
+GIR = lambda n: '<span class="gs" aria-hidden="true">' + ''.join('<img src="img/girafa.svg" alt="" width="18" height="31">' for _ in range(n)) + '</span>'
+GS1, GS2, GS3 = GIR(1), GIR(2), GIR(3)
 home = '''
 <section class="hero">
   <div class="container">
@@ -141,10 +143,10 @@ home = '''
 <section aria-label="A escola em números">
   <div class="container">
     <ul class="trust">
-      <li><b>Berçário ao Infantil 5</b><span>turmas por faixa etária</span></li>
-      <li><b>6h40 às 18h40</b><span>período integral</span></li>
-      <li><b>Lei Lucas</b><span>equipe treinada em primeiros socorros</span></li>
-      <li><b>Matrículas 2027</b><span>vagas abertas</span></li>
+      <li><span class="ico ico--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></span><b>Berçário ao Infantil 5</b><span>turmas por faixa etária</span></li>
+      <li><span class="ico ico--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>6h40 às 18h40</b><span>período integral</span></li>
+      <li><span class="ico ico--leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Lei Lucas</b><span>equipe treinada em primeiros socorros</span></li>
+      <li><span class="ico ico--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Matrículas 2027</b><span>vagas abertas</span></li>
     </ul>
   </div>
 </section>
@@ -156,15 +158,15 @@ home = '''
       <a class="link-arrow" href="turmas.html">Turmas, rotina e atividades</a>
     </div>
     <div class="cards-3">
-      <a class="card seg" href="turmas.html"><span class="age">Até 1 ano</span><h3>Berçário</h3><p>Acolhimento, rotina de sono e estímulos sensoriais.</p></a>
-      <a class="card seg" href="turmas.html"><span class="age">1 e 2 anos</span><h3>Infantil 1 e 2</h3><p>Linguagem, autonomia e convivência.</p></a>
-      <a class="card seg" href="turmas.html"><span class="age">3 a 5 anos</span><h3>Infantil 3, 4 e 5</h3><p>Projetos, letramento e preparação para o Fundamental.</p></a>
+      <a class="card seg seg--sun" href="turmas.html">%s<span class="age">Até 1 ano</span><h3>Berçário</h3><p>Acolhimento, rotina de sono e estímulos sensoriais.</p></a>
+      <a class="card seg seg--sky" href="turmas.html">%s<span class="age">1 e 2 anos</span><h3>Infantil 1 e 2</h3><p>Linguagem, autonomia e convivência.</p></a>
+      <a class="card seg seg--leaf" href="turmas.html">%s<span class="age">3 a 5 anos</span><h3>Infantil 3, 4 e 5</h3><p>Projetos, letramento e preparação para o Fundamental.</p></a>
     </div>
     <p class="note-row"><span><strong>Integral</strong> das 6h40 às 18h40 · <strong>Meio período</strong> pela manhã ou à tarde</span></p>
   </div>
 </section>
 
-<section class="section section--surface" id="proposta">
+<section class="section section--sky" id="proposta">
   <div class="container">
     <div class="section-head"><span class="eyebrow">Proposta pedagógica</span><h2>O que faz do Girafinhas uma escola de confiança</h2></div>
     <div class="tabs" data-tabs role="tablist" aria-label="Diferenciais">
@@ -189,14 +191,15 @@ home = '''
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band cta-band--sun">
   <div class="container">
     <div><h2>Venha conhecer a escola</h2><p>Visita presencial ou reunião on-line com a direção.</p></div>
-    <div class="cta-actions"><a class="btn btn--accent" href="visita.html">Agendar visita</a><a class="btn btn--light" href="%s" target="_blank" rel="noopener">Quero saber mais</a></div>
+    <div class="cta-actions"><a class="btn btn--primary" href="visita.html">Agendar visita</a><a class="btn btn--secondary" href="%s" target="_blank" rel="noopener">Quero saber mais</a></div>
   </div>
 </section>
 ''' % (
-    img('sorrindo', 'Três crianças abraçadas e sorrindo numa sala de aula clara', 'media--portrait', lazy=False, priority=True),
+    '<div class="hero-media">' + img('sorrindo', 'Três crianças abraçadas e sorrindo numa sala de aula clara', 'media--portrait', lazy=False, priority=True) + '</div>',
+    GS1, GS2, GS3,
     tab(1, 'Metodologia', '<div class="tab-body"><div><h3>Aprender brincando, com valores</h3><p class="muted">Uma proposta por fases, que une fé, afeto e desenvolvimento.</p><ul class="checklist"><li><span><strong>Educação cristã:</strong> histórias bíblicas e valores vividos na rotina</span></li><li><span><strong>Projetos e brincadeiras</strong> que despertam a curiosidade</span></li><li><span><strong>Musicalização, inglês e artes</strong> desde cedo</span></li><li><span><strong>Preparação para o Fundamental</strong> no Infantil 5</span></li></ul></div>%s</div>' % img('roda', 'Crianças brincando de roda num pátio coberto'), True),
     tab(2, 'Cuidado e segurança', '<div class="tab-body"><div><h3>Atenção de perto, todos os dias</h3><p class="muted">Cada criança é acompanhada pelo nome, com a família por perto.</p><ul class="checklist"><li><span><strong>Turmas pequenas</strong> e adaptação no tempo de cada criança</span></li><li><span><strong>Equipe treinada</strong> em primeiros socorros (Lei Lucas)</span></li><li><span><strong>App Diário Escola:</strong> agenda, comunicados e rotina do dia</span></li></ul></div>%s</div>' % img('bercario', 'Educadora brincando com dois bebês no berçário')),
     tab(3, 'Espaço e comunidade', '<div class="tab-body"><div><h3>Um espaço novo, pensado para a primeira infância</h3><p class="muted">Desde agosto de 2026, a escola funciona em casa nova, no Jardim Riacho das Pedras.</p><ul class="checklist"><li><span><strong>Ambientes amplos</strong>, organizados e seguros</span></li><li><span><strong>Espaço para festas:</strong> aniversários e datas especiais, com preços promocionais</span></li><li><span><strong>Mural da escola</strong> com comunicados e eventos</span></li></ul><p style="margin-top:16px"><a class="link-arrow" href="festas.html">Espaço para festas</a></p></div><div class="panel-art"><img src="img/girafas.svg" alt="" loading="lazy" width="160" height="250"></div></div>'),
