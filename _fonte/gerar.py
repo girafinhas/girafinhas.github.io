@@ -127,9 +127,9 @@ home = '''
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Educação infantil cristã · Contagem</span>
-        <h1>Educação de referência, com cuidado de família.</h1>
-        <p class="lead">Do berçário ao Infantil 5, em período integral, num espaço novo e seguro no Jardim Riacho das Pedras.</p>
+        <span class="eyebrow">Colégio Cristão Girafinhas · Contagem</span>
+        <h1>Os primeiros anos merecem o melhor cuidado.</h1>
+        <p class="lead">Educação infantil cristã, do berçário ao Infantil 5, num espaço novo no Jardim Riacho das Pedras.</p>
         <div class="hero-actions"><a class="btn btn--primary" href="visita.html">Agendar visita</a><a class="btn btn--secondary" href="turmas.html">Conhecer as turmas</a></div>
         <a class="hero-proof" href="depoimentos.html"><span class="star">★</span> <b>4,9</b> no Google · 82 avaliações de famílias</a>
       </div>
