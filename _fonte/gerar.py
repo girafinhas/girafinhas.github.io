@@ -5,7 +5,7 @@ Uso: python3 _fonte/gerar.py   (rodar na raiz do repositório)
 import os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '41'  # versão dos arquivos estáticos (cache)
+V = '42'  # versão dos arquivos estáticos (cache)
 
 WA = '553141123690'
 def wa(text): return 'https://wa.me/%s?text=%s' % (WA, urllib.parse.quote(text))
@@ -225,7 +225,7 @@ escola = page_head('A escola', 'A escola', 'Da sala de casa ao novo espaço', 'U
 
 <section class="section section--tight">
   <div class="container">
-    <ol class="timeline">
+    <ol class="timeline timeline--cards">
       <li><small>O começo</small><h3>Na casa das diretoras</h3><p>Poucas crianças, rotina de família e muito colo.</p></li>
       <li><small>Crescimento</small><h3>Uma família por vez</h3><p>Novas turmas, integral e equipe ampliada.</p></li>
       <li><small>Agosto de 2026</small><h3>Um novo capítulo</h3><p>Espaço próprio, planejado para a primeira infância.</p></li>
@@ -233,14 +233,14 @@ escola = page_head('A escola', 'A escola', 'Da sala de casa ao novo espaço', 'U
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section section--sky">
   <div class="container">
     <div class="section-head"><span class="eyebrow">Valores</span><h2>O que guia cada decisão</h2></div>
-    <ul class="values">
-      <li><b>Fé</b><span>Amor, respeito e gratidão vividos na rotina.</span></li>
-      <li><b>Acolhimento</b><span>Cada criança conhecida pelo nome.</span></li>
-      <li><b>Desenvolvimento</b><span>Proposta por fases, do berçário ao Infantil 5.</span></li>
-      <li><b>Segurança</b><span>Equipe preparada e ambiente cuidado.</span></li>
+    <ul class="values values--cards">
+      <li><span class="ico ico--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span><b>Fé</b><span>Amor, respeito e gratidão vividos na rotina.</span></li>
+      <li><span class="ico ico--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Acolhimento</b><span>Cada criança conhecida pelo nome.</span></li>
+      <li><span class="ico ico--leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5 0-8-3-8-8 4 0 8 3 8 8zm0 0c5 0 8-3 8-8-4 0-8 3-8 8zM12 13V3"/></svg></span><b>Desenvolvimento</b><span>Proposta por fases, do berçário ao Infantil 5.</span></li>
+      <li><span class="ico ico--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Segurança</b><span>Equipe preparada e ambiente cuidado.</span></li>
     </ul>
   </div>
 </section>
@@ -269,18 +269,18 @@ turmas = page_head('Turmas', 'Turmas e rotina', 'Uma turma para cada fase', 'Tur
 %s
       </div>
       <div class="duo" style="margin-top:24px">
-        <div class="card"><span class="eyebrow">Integral</span><h3 style="margin-top:6px">6h40 às 18h40</h3><p class="muted" style="font-size:.88rem">Refeições, descanso e atividades.</p></div>
-        <div class="card"><span class="eyebrow">Meio período</span><h3 style="margin-top:6px">Manhã ou tarde</h3><p class="muted" style="font-size:.88rem">Conforme a disponibilidade de vagas.</p></div>
+        <div class="card tint-sun"><span class="eyebrow">Integral</span><h3 style="margin-top:6px">6h40 às 18h40</h3><p class="muted" style="font-size:.88rem">Refeições, descanso e atividades.</p></div>
+        <div class="card tint-sky"><span class="eyebrow">Meio período</span><h3 style="margin-top:6px">Manhã ou tarde</h3><p class="muted" style="font-size:.88rem">Conforme a disponibilidade de vagas.</p></div>
       </div>
     </div>
     %s
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section section--sky">
   <div class="container">
     <div class="section-head"><span class="eyebrow">Rotina</span><h2>Um dia no Girafinhas</h2><p class="muted">Uma rotina previsível dá segurança à criança.</p></div>
-    <ol class="steps">
+    <ol class="steps steps--dots">
       <li><b>Acolhida</b><span>Chegada, roda de conversa e oração</span></li>
       <li><b>Lanche</b><span>Comer junto e aprender hábitos</span></li>
       <li><b>Atividades</b><span>Projetos, arte e música</span></li>
@@ -293,15 +293,21 @@ turmas = page_head('Turmas', 'Turmas e rotina', 'Uma turma para cada fase', 'Tur
 
 <section class="section">
   <div class="container">
+    <div class="grid-2 grid-2--center">
+    <div>
     <div class="section-head"><span class="eyebrow">Atividades</span><h2>Aprender brincando</h2></div>
-    <ul class="tags">
+    <ul class="tags tags--color">
       <li>Educação cristã</li><li>Musicalização</li><li>Inglês</li><li>Psicomotricidade</li><li>Natureza</li><li>Artes</li><li>Contação de histórias</li><li>Brincar livre</li>
     </ul>
     <p class="muted" style="margin-top:20px;font-size:.88rem">Datas especiais ao longo do ano: Festa das Nações, 7 de Setembro, Dia das Crianças e apresentações das turmas.</p>
+    </div>
+    %s
+    </div>
   </div>
 </section>
 ''' % ('\n'.join('        <div class="row"><b>%s</b><span class="age">%s</span><span>%s</span></div>' % r for r in turmas_rows),
-       img('bercario', 'Educadora brincando com dois bebês no berçário', 'media--portrait'))
+       img('bercario', 'Educadora brincando com dois bebês no berçário', 'media--portrait'),
+       img('roda', 'Crianças brincando de roda num pátio coberto'))
 page('turmas.html', 'Turmas e rotina | Colégio Cristão Girafinhas',
      'Turmas do berçário ao Infantil 5, período integral das 6h40 às 18h40, rotina do dia e atividades do Colégio Cristão Girafinhas, em Contagem.', turmas)
 
@@ -359,10 +365,10 @@ festas = page_head('Espaço para festas', 'Espaço Girafinhas', 'Um espaço para
       </ul>
       <div class="cta-actions" style="margin-top:8px"><a class="btn btn--wa" href="%s" target="_blank" rel="noopener">%sPedir informações</a></div>
     </div>
-    <div class="festas-art"><img src="img/girafas.svg" alt="" width="160" height="250"></div>
+    <div class="hero-media hero-media--coral">%s</div>
   </div>
 </section>
-''' % (FESTAS, ICON_WA)
+''' % (FESTAS, ICON_WA, img('roda', 'Crianças brincando e celebrando juntas'))
 page('festas.html', 'Espaço para festas | Colégio Cristão Girafinhas',
      'O Espaço Girafinhas, em Contagem, é cedido para aniversários e datas especiais nos fins de semana e recessos, com preços promocionais.', festas)
 
@@ -381,7 +387,7 @@ duv = page_head('Dúvidas', 'Dúvidas frequentes', 'Perguntas frequentes', 'Resp
     <div class="faq">
 %s
     </div>
-    <aside class="card" aria-label="Contato">
+    <aside class="card tint-sky" aria-label="Contato">
       <h2 style="font-size:1.4rem;margin-bottom:16px">Fale com a escola</h2>
       <ul class="info">
         <li><small>WhatsApp</small><a href="https://wa.me/%s" target="_blank" rel="noopener">(31) 4112-3690</a></li>
@@ -406,7 +412,7 @@ pais = page_head('Área da família', 'Área da família', 'Acompanhe tudo pelo 
       <li><div><b>Faça o primeiro acesso</b><span>Toque em Primeiro acesso e informe seu e-mail e o código de acesso enviado pela escola.</span></div></li>
       <li><div><b>Crie sua senha</b><span>Pronto: é só entrar e acompanhar o dia a dia do seu filho.</span></div></li>
     </ol>
-    <div class="card" style="display:grid;gap:12px">
+    <div class="card tint-sun" style="display:grid;gap:12px">
       <a class="btn btn--primary btn--block" href="%s" target="_blank" rel="noopener">Baixar o app Diário Escola</a>
       <p class="muted" style="font-size:.88rem">O link abre a página oficial do app.</p>
       <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
@@ -427,6 +433,7 @@ visita = page_head('Agendar visita', 'Matrículas 2027', 'Venha conhecer a escol
 <section class="section">
   <div class="container grid-2">
     <div class="prose">
+      %s
       <h2 style="color:var(--ink);font-size:1.5rem">Como funciona</h2>
       <p>Escolha o formato, o dia e o horário e preencha seus dados. No final, o pedido abre pronto no WhatsApp da escola: é só tocar em enviar. A coordenação confirma com você.</p>
       <ul class="checklist" style="margin:0">
@@ -465,7 +472,7 @@ visita = page_head('Agendar visita', 'Matrículas 2027', 'Venha conhecer a escol
     </div>
   </div>
 </section>
-''' % (OUTRO_HORARIO, opts(idades), opts(origens))
+''' % (img('sorrindo', 'Crianças sorrindo numa sala de aula', 'media--wide'), OUTRO_HORARIO, opts(idades), opts(origens))
 page('visita.html', 'Agendar visita | Colégio Cristão Girafinhas',
      'Agende uma visita presencial ou uma reunião on-line com a direção do Colégio Cristão Girafinhas, em Contagem. Matrículas 2027 abertas.', visita, body_class='no-bar')
 
