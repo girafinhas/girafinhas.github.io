@@ -5,7 +5,7 @@ Uso: python3 _fonte/gerar.py   (rodar na raiz do repositório)
 import os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '42'  # versão dos arquivos estáticos (cache)
+V = '43'  # versão dos arquivos estáticos (cache)
 
 WA = '553141123690'
 def wa(text): return 'https://wa.me/%s?text=%s' % (WA, urllib.parse.quote(text))
@@ -76,6 +76,7 @@ def page(fname, title, desc, body, body_class='', extra_head=''):
     html = '''<!doctype html>
 <html lang="pt-BR">
 <head>
+<script>document.documentElement.className+=' js'</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>%s</title>
@@ -128,7 +129,7 @@ home = '''
 <section class="hero">
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-copy">
+      <div class="hero-copy intro">
         <span class="eyebrow">Colégio Cristão Girafinhas · Contagem</span>
         <h1>Os primeiros anos merecem o melhor cuidado.</h1>
         <p class="lead">Educação infantil cristã, do berçário ao Infantil 5, num espaço novo no Jardim Riacho das Pedras.</p>
@@ -198,7 +199,16 @@ home = '''
   </div>
 </section>
 ''' % (
-    '<div class="hero-media">' + img('sorrindo', 'Três crianças abraçadas e sorrindo numa sala de aula clara', 'media--portrait', lazy=False, priority=True) + '</div>',
+    '<div class="hero-media">' +
+      '<div class="slides" data-slides>' +
+      '<figure class="slide is-active"><img src="img/sorrindo.webp" srcset="img/sorrindo-sm.webp 700w, img/sorrindo.webp 1400w" sizes="(max-width:820px) 100vw, 50vw" alt="Três crianças abraçadas e sorrindo numa sala de aula clara" fetchpriority="high" decoding="async"></figure>' +
+      '<figure class="slide"><img src="img/roda.webp" srcset="img/roda-sm.webp 700w, img/roda.webp 1400w" sizes="(max-width:820px) 100vw, 50vw" alt="Crianças brincando de roda num pátio coberto" decoding="async"></figure>' +
+      '<figure class="slide"><img src="img/bercario.webp" srcset="img/bercario-sm.webp 700w, img/bercario.webp 1400w" sizes="(max-width:820px) 100vw, 50vw" alt="Educadora brincando com dois bebês no berçário" decoding="async"></figure>' +
+      '<span class="slides-cap">Imagens ilustrativas</span>' +
+      '<div class="slides-dots" role="tablist" aria-label="Fotos"><button type="button" aria-label="Foto 1" aria-selected="true"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button></div>' +
+      '</div>' +
+      '<a class="ring" href="visita.html" aria-label="Matrículas 2027: agende sua visita"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ringPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#ringPath">MATRÍCULAS 2027 · AGENDE SUA VISITA · </textPath></text></svg><img src="img/girafa.svg" alt="" width="22" height="38"></a>' +
+      '</div>',
     GS1, GS2, GS3,
     tab(1, 'Metodologia', '<div class="tab-body"><div><h3>Aprender brincando, com valores</h3><p class="muted">Uma proposta por fases, que une fé, afeto e desenvolvimento.</p><ul class="checklist"><li><span><strong>Educação cristã:</strong> histórias bíblicas e valores vividos na rotina</span></li><li><span><strong>Projetos e brincadeiras</strong> que despertam a curiosidade</span></li><li><span><strong>Musicalização, inglês e artes</strong> desde cedo</span></li><li><span><strong>Preparação para o Fundamental</strong> no Infantil 5</span></li></ul></div>%s</div>' % img('roda', 'Crianças brincando de roda num pátio coberto'), True),
     tab(2, 'Cuidado e segurança', '<div class="tab-body"><div><h3>Atenção de perto, todos os dias</h3><p class="muted">Cada criança é acompanhada pelo nome, com a família por perto.</p><ul class="checklist"><li><span><strong>Turmas pequenas</strong> e adaptação no tempo de cada criança</span></li><li><span><strong>Equipe treinada</strong> em primeiros socorros (Lei Lucas)</span></li><li><span><strong>App Diário Escola:</strong> agenda, comunicados e rotina do dia</span></li></ul></div>%s</div>' % img('bercario', 'Educadora brincando com dois bebês no berçário')),
