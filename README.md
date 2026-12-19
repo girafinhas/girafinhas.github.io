@@ -1,15 +1,14 @@
 # Site do Colégio Cristão Girafinhas
 
-Site oficial do Colégio Cristão Girafinhas, em Contagem (MG): https://girafinhas.github.io
+https://girafinhas.github.io
 
-## Páginas
-- `index.html`: Início
-- `escola.html`: A escola (história e valores)
-- `turmas.html`: Turmas, rotina e atividades
-- `depoimentos.html`: Depoimentos
-- `mural.html`: Mural de comunicados e eventos
-- `visita.html`: Agendamento de visita
-- `duvidas.html`: Dúvidas e contato
+## Estrutura
+- `index.html` e demais páginas: geradas por `_fonte/gerar.py` (modelo único de cabeçalho e rodapé)
+- `styles.css`: folha de estilos única, organizada em tokens, base, layout, componentes e páginas
+- `site.js`: menu, abas, agendamento (presencial e on-line), depoimentos e mural
+- `mural.js`: avisos do mural (editável)
+- `backup/styles-antigo.css`: CSS da versão anterior, guardado como referência
 
-## Como atualizar o mural
-Edite o arquivo `mural.js` (direto aqui no GitHub, no ícone de lápis) e salve com "Commit changes". O site atualiza sozinho em cerca de 1 minuto.
+## Como atualizar
+- Avisos do mural: edite `mural.js`.
+- Textos e páginas: edite `_fonte/gerar.py` e rode `python3 _fonte/gerar.py` na raiz.
