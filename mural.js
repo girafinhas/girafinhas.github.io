@@ -1,19 +1,25 @@
 /*
   MURAL DA ESCOLA — edite este arquivo para publicar avisos e eventos.
-  Cada aviso fica entre { }. Campos:
-    tipo:    "comunicado", "evento" ou "urgente"
+  Cada aviso fica entre { } e é separado do próximo por vírgula. Campos:
+    tipo:    "evento", "comunicado" ou "urgente"
     titulo:  título do aviso
     texto:   mensagem para as famílias
-    data:    data do evento no formato "AAAA-MM-DD" (ou deixe "" se não tiver)
-  Os avisos aparecem no site na ordem em que estão aqui (o primeiro aparece primeiro).
-*/
-window.MURAL = [
+    data:    data do evento no formato "AAAA-MM-DD" (deixe "" para avisos sem data)
+
+  O site organiza sozinho:
+    • eventos com data futura aparecem em "Próximos eventos", do mais próximo ao mais distante;
+    • avisos sem data aparecem em "Avisos";
+    • eventos cuja data já passou vão para "Já aconteceu", marcados como "Realizado".
+
+  Exemplo:
   {
     tipo: "evento",
-    titulo: "Festa da Família Girafinhas",
-    texto: "Sábado, das 9h às 12h, no novo espaço. Teremos apresentação das turmas, brincadeiras e um café da manhã especial. Traga toda a família!",
-    data: "2026-11-21"
+    titulo: "Apresentação de fim de ano",
+    texto: "Sábado, às 9h, no espaço da escola.",
+    data: "2027-12-04"
   },
+*/
+window.MURAL = [
   {
     tipo: "evento",
     titulo: "Matrículas abertas 2027",
