@@ -126,7 +126,7 @@ def header(cur):
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header" id="topo">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="{NOME}, página inicial"><img src="img/logo.svg" alt="{NOME}" width="101" height="54"></a>
+    <a class="brand" href="index.html" aria-label="{NOME}, página inicial"><img src="img/logo.svg" alt="{NOME}" width="114" height="54"></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <ul class="nav-links">{links}</ul>
       <a class="nav-family" href="pais.html" aria-label="Área da família"{fam}>{I_PHONE}<span>Área da família</span></a>
@@ -145,7 +145,7 @@ FOOTER = f'''<footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="footer-logo" href="index.html" aria-label="{NOME}, página inicial"><img src="img/logo.svg" alt="{NOME}" width="98" height="52" loading="lazy"></a>
+        <a class="footer-logo" href="index.html" aria-label="{NOME}, página inicial"><img src="img/logo.svg" alt="{NOME}" width="110" height="52" loading="lazy"></a>
         <p>Educação infantil cristã em {CIDADE} ({UF}), do berçário ao Infantil 5.</p>
         <div class="social"><a href="{INSTA}" target="_blank" rel="noopener" aria-label="Instagram do Girafinhas">{I_INSTA}</a><a href="{SABER}" target="_blank" rel="noopener" aria-label="WhatsApp do Girafinhas">{I_WA}</a></div>
       </div>
@@ -326,14 +326,16 @@ home = f'''
   </div>
 </section>
 
-<section class="section section--paper" aria-labelledby="quem-somos">
-  <div class="container statement-grid">
-    <div data-reveal><span class="eyebrow" id="quem-somos">Quem somos</span></div>
-    <div data-reveal>
-      <p class="statement">O Girafinhas nasceu na casa das diretoras Déia e Rebeka, que abriram as portas para cuidar das crianças do bairro <em>como cuidariam das suas.</em> Hoje, num espaço novo, o propósito continua o mesmo.</p>
-      <div class="statement-foot">
-        <div class="signs"><span class="mono" aria-hidden="true">D</span><span class="mono" aria-hidden="true">R</span><p><b>Déia e Rebeka</b>Diretoras do Girafinhas</p></div>
-        <a class="link-arrow" href="escola.html">Conheça nossa história</a>
+<section class="section section--paper gigi-sec" aria-labelledby="quem-somos">
+  <div class="container gigi-grid">
+    <div class="gigi-fig" data-reveal><img class="gigi" src="img/gigi.svg" alt="Gigi, a girafa mascote do Girafinhas" width="260" height="340" loading="lazy"></div>
+    <div class="gigi-say" data-reveal>
+      <span class="eyebrow" id="quem-somos">Boas-vindas</span>
+      <div class="bubble">
+        <p class="bubble-hi" aria-hidden="true">Oi, eu sou a Gigi!</p>
+        <h2 class="bubble-title">Seja muito bem-vindo ao <em>Girafinhas</em></h2>
+        <p>Aqui as crianças são cuidadas com carinho, aprendem brincando e crescem com valores cristãos. Estamos num espaço novo, e a nossa história começou na casa das diretoras Déia e Rebeka. Vem conhecer, a gente vai adorar receber você e sua família!</p>
+        <div class="actions"><a class="btn btn--primary" href="visita.html">Agendar uma visita</a><a class="link-arrow" href="escola.html">Conheça nossa história</a></div>
       </div>
     </div>
   </div>
@@ -845,7 +847,7 @@ page('visita.html', 'Agendar visita | Matrículas 2027 | Colégio Cristão Giraf
 
 # ================================================================== 404
 nf = f'''<section class="page-head" style="min-height:60vh;display:grid;align-items:center">{SPOTS}
-  <div class="container intro"><span class="eyebrow">Página não encontrada</span><h1>Ops, essa página <em>não existe.</em></h1>
+  <div class="container intro"><img class="gigi gigi--sm" src="img/gigi.svg" alt="" width="130" height="170"><span class="eyebrow">Página não encontrada</span><h1>Ops, essa página <em>não existe.</em></h1>
   <p class="lead">O endereço pode ter mudado. Que tal começar pelo início?</p>
   <div class="actions"><a class="btn btn--primary" href="index.html">Ir para o início</a><a class="btn btn--ghost" href="visita.html">Agendar visita</a></div></div>
 </section>'''

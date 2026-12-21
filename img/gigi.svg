@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" role="img" aria-label="Gigi, a girafa mascote do Girafinhas">
+<path d="M96 340 L104 150 Q130 172 158 150 L166 340Z" fill="#edb65e"/>
+<path d="M92 150 Q88 250 90 340 L104 340 Q101 250 106 160Z" fill="#8b5a2b" opacity=".85"/>
+<g fill="#b9772f"><ellipse cx="126" cy="215" rx="11" ry="8" transform="rotate(-12 126 215)"/><ellipse cx="146" cy="255" rx="9" ry="12"/><ellipse cx="118" cy="290" rx="12" ry="9" transform="rotate(10 118 290)"/><ellipse cx="144" cy="320" rx="9" ry="8"/></g>
+<path d="M104 232 L156 232 L150 262 L130 252 L110 262Z" fill="#1d2b4f"/><circle cx="130" cy="244" r="8" fill="#eab14f"/>
+<path d="M112 62 L108 20M148 62 L152 20" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="107" cy="16" r="9" fill="#8b5a2b"/><circle cx="153" cy="16" r="9" fill="#8b5a2b"/>
+<ellipse cx="64" cy="96" rx="22" ry="12" transform="rotate(-22 64 96)" fill="#edb65e"/><ellipse cx="64" cy="96" rx="12" ry="6" transform="rotate(-22 64 96)" fill="#f4c6b0"/>
+<ellipse cx="196" cy="96" rx="22" ry="12" transform="rotate(22 196 96)" fill="#edb65e"/><ellipse cx="196" cy="96" rx="12" ry="6" transform="rotate(22 196 96)" fill="#f4c6b0"/>
+<ellipse cx="130" cy="108" rx="58" ry="52" fill="#edb65e"/>
+<g fill="#b9772f"><ellipse cx="102" cy="66" rx="9" ry="6"/><ellipse cx="160" cy="72" rx="8" ry="6"/></g>
+<ellipse cx="130" cy="138" rx="40" ry="30" fill="#fbe9c8"/>
+<ellipse cx="116" cy="130" rx="4" ry="5" fill="#8b5a2b"/><ellipse cx="144" cy="130" rx="4" ry="5" fill="#8b5a2b"/>
+<path d="M112 150 Q130 168 148 150" stroke="#8b5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="100" cy="98" rx="9" ry="11" fill="#1d2b4f"/><ellipse cx="160" cy="98" rx="9" ry="11" fill="#1d2b4f"/>
+<circle cx="103" cy="94" r="3.4" fill="#fff"/><circle cx="163" cy="94" r="3.4" fill="#fff"/>
+<ellipse cx="88" cy="122" rx="10" ry="6" fill="#f2a08c" opacity=".75"/><ellipse cx="172" cy="122" rx="10" ry="6" fill="#f2a08c" opacity=".75"/>
+<path d="M92 76 Q100 70 108 76M152 76 Q160 70 168 76" stroke="#8b5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
