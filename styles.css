@@ -805,3 +805,19 @@ main{overflow-x:clip}
   .gigi{width:230px}
   .bubble::before{left:auto;right:calc(50% - 13px);bottom:-12px}
 }
+
+/* Gigi: faixa compacta */
+.gigi-sec{padding-top:clamp(20px,2.4vw,32px)}
+.gigi-grid{grid-template-columns:auto minmax(0,640px);justify-content:center;gap:var(--s5);align-items:end}
+.gigi{width:clamp(130px,14vw,190px)}
+.gigi-say{padding-bottom:clamp(20px,2.4vw,32px)}
+.bubble{padding:clamp(20px,2.2vw,30px) clamp(22px,2.6vw,36px);gap:var(--s3,12px);border-radius:24px}
+.bubble-title{font-size:clamp(1.4rem,1.1rem + 1.1vw,2rem)}
+.bubble p{font-size:1rem}
+.bubble::before{bottom:44px}
+@media (max-width:900px){
+  .gigi-grid{grid-template-columns:1fr;gap:0}
+  .gigi{width:120px;margin:0 auto}
+  .gigi-say{padding:0 0 12px}
+  .bubble::before{bottom:-12px}
+}
