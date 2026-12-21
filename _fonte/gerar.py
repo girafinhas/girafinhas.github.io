@@ -50,6 +50,9 @@ GIR = '<img class="gir" src="img/girafa.svg" alt="" width="20" height="34">'
 SPOTS = '<span class="spots" aria-hidden="true"></span>'
 
 # ------------------------------------------------------------------ Fotos (vagas)
+# Mostrar o selo "Imagem ilustrativa" nas fotos provisórias? (False = escondido)
+MOSTRAR_ROTULO = False
+
 # vaga: (imagem ilustrativa usada enquanto não houver foto real, texto alternativo)
 FOTOS = {
     'hero-1':   ('sorrindo', 'Crianças sorrindo juntas na sala de aula'),
@@ -98,7 +101,7 @@ def photo(slot, ratio='photo--43', cls='', lazy=True, sizes='(max-width:1020px) 
     if os.path.exists(real):
         name, cap = 'fotos/' + slot, ''
     else:
-        name, cap = fallback, '<figcaption>Imagem ilustrativa</figcaption>'
+        name, cap = fallback, ('<figcaption>Imagem ilustrativa</figcaption>' if MOSTRAR_ROTULO else '')
     w, h = _size('img/%s.webp' % name)
     sm = 'img/%s-sm.webp' % name
     srcset = (' srcset="%s 800w, img/%s.webp %dw" sizes="%s"' % (sm, name, w, sizes)) if os.path.exists(os.path.join(ROOT, sm)) else ''
@@ -292,7 +295,7 @@ s1, real1 = slide('hero-1', True, True)
 s2, real2 = slide('hero-2')
 s3, real3 = slide('hero-3')
 HERO_SLIDES = [s1, s2] + ([s3] if real3 else [])      # a 3ª entra quando houver foto real
-hero_cap = '' if (real1 and real2) else '<span class="tag-ilustrativa">Imagens ilustrativas</span>'
+hero_cap = '' if (real1 and real2 or not MOSTRAR_ROTULO) else '<span class="tag-ilustrativa">Imagens ilustrativas</span>'
 hero_dots = ''.join('<button type="button" role="tab" aria-label="Foto %d" aria-selected="%s"></button>' % (i + 1, 'true' if i == 0 else 'false') for i in range(len(HERO_SLIDES)))
 if os.path.exists(os.path.join(ROOT, 'img', 'fotos', 'convite.webp')):
     INVITE_CLS, INVITE_ART = 'invite invite--photo', photo('convite', 'photo--169', reveal=False, sizes='100vw')
@@ -347,13 +350,13 @@ home = f'''
       <span class="eyebrow">Proposta pedagógica</span>
       <h2 id="prop">Fé, afeto e desenvolvimento, <em>juntos.</em></h2>
       <p class="muted">Uma proposta por fases, em que a criança aprende brincando e cresce com valores.</p>
-      {photo('proposta', 'photo--45', 'photo--arch', sizes='(max-width:1020px) 100vw, 420px')}
     </div>
     <div class="tabs" data-tabs role="tablist" aria-label="Proposta pedagógica" data-reveal>
       {tab(1, 'Metodologia', '<div class="tab-body"><h3>Aprender brincando, com valores</h3><p>Brincadeira, projetos e rotina caminham juntos para despertar a curiosidade.</p><ul class="ticks"><li><span><strong>Educação cristã:</strong> histórias bíblicas e valores vividos na rotina</span></li><li><span><strong>Projetos e brincadeiras</strong> que despertam a curiosidade</span></li><li><span><strong>Musicalização, inglês e artes</strong> desde cedo</span></li><li><span><strong>Preparação para o Fundamental</strong> no Infantil 5</span></li></ul></div>', True)}
       {tab(2, 'Cuidado e segurança', '<div class="tab-body"><h3>Atenção de perto, todos os dias</h3><p>Cada criança é acompanhada pelo nome, com a família por perto.</p><ul class="ticks"><li><span><strong>Turmas pequenas</strong> e adaptação no tempo de cada criança</span></li><li><span><strong>Equipe treinada</strong> em primeiros socorros (Lei Lucas)</span></li><li><span><strong>App Diário Escola:</strong> agenda, comunicados e rotina do dia</span></li></ul></div>')}
       {tab(3, 'Espaço e comunidade', '<div class="tab-body"><h3>Um espaço novo, pensado para a primeira infância</h3><p>Desde agosto de 2026, a escola funciona em casa nova, no Jardim Riacho das Pedras.</p><ul class="ticks"><li><span><strong>Salas novas</strong> e espaço de brincar</span></li><li><span><strong>Espaço para festas</strong> nos fins de semana e recessos</span></li><li><span><strong>Mural da escola</strong> com comunicados e eventos</span></li></ul><p><a class="link-arrow" href="festas.html">Espaço para festas</a></p></div>')}
     </div>
+    <div class="proposta-photo" data-reveal>{photo('proposta', 'photo--45', 'photo--arch', reveal=False, sizes='(max-width:1020px) 100vw, 480px')}</div>
   </div>
 </section>
 

@@ -28,7 +28,7 @@ python3 _fonte/gerar.py
 
 ## Fotos reais da escola
 
-Hoje o site usa 3 imagens ilustrativas, sempre marcadas com o selo “Imagem ilustrativa”.
+Hoje o site usa 3 imagens ilustrativas. O selo “Imagem ilustrativa” está escondido (opção `MOSTRAR_ROTULO = False` no topo de `_fonte/gerar.py`); troque para `True` e rode o gerador se quiser exibi-lo de novo.
 Para trocar por fotos reais, salve a foto em `img/fotos/` com o nome da vaga (JPG ou PNG,
 de preferência com 1600 px ou mais) e rode o gerador. Ele converte para WebP, cria a versão
 para celular e remove o selo automaticamente.
