@@ -297,7 +297,7 @@ hero_dots = ''.join('<button type="button" role="tab" aria-label="Foto %d" aria-
 if os.path.exists(os.path.join(ROOT, 'img', 'fotos', 'convite.webp')):
     INVITE_CLS, INVITE_ART = 'invite invite--photo', photo('convite', 'photo--169', reveal=False, sizes='100vw')
 else:
-    INVITE_CLS, INVITE_ART = 'invite', '<img class="invite-art" src="img/girafas-tchau.svg" alt="Duas girafas acenando um tchauzinho" width="320" height="320" loading="lazy">'
+    INVITE_CLS, INVITE_ART = 'invite', '<div class="invite-art bye"><p>Tchau, até breve!</p><img src="img/gigi.svg" alt="Gigi, a girafa mascote, dando tchau" width="240" height="314" loading="lazy"></div>'
 growth = ''.join(f'<li><a href="turmas.html#{k}">{GIR}<div><span class="age">{a}</span><h3>{n}</h3><p>{d}</p></div></a></li>' for k, n, a, d in TURMAS)
 marquee_items = ''.join('<li>%s</li>' % a for a in ATIVIDADES)
 qcar = ''.join(f'<figure class="{"is-active" if i == 0 else ""}"><blockquote>{q}</blockquote><figcaption><b>{n}</b>Avaliação no Google</figcaption></figure>' for i, (q, n) in enumerate(QUOTES))
@@ -321,8 +321,6 @@ home = f'''
       <div class="slides" data-slides>{"".join(HERO_SLIDES)}{hero_cap}
         <div class="slides-dots" role="tablist" aria-label="Fotos">{hero_dots}</div>
       </div>
-      {photo('hero-detalhe', 'photo--11', 'photo--round hero-inset', reveal=False, sizes='240px')}
-      <a class="ring" href="visita.html" aria-label="Matrículas 2027: agende sua visita"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ringPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#ringPath">MATRÍCULAS 2027 · AGENDE SUA VISITA · </textPath></text></svg><img src="img/girafa.svg" alt="" width="24" height="41"></a>
     </div>
   </div>
 </section>
