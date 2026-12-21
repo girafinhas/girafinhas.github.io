@@ -297,7 +297,7 @@ hero_dots = ''.join('<button type="button" role="tab" aria-label="Foto %d" aria-
 if os.path.exists(os.path.join(ROOT, 'img', 'fotos', 'convite.webp')):
     INVITE_CLS, INVITE_ART = 'invite invite--photo', photo('convite', 'photo--169', reveal=False, sizes='100vw')
 else:
-    INVITE_CLS, INVITE_ART = 'invite', '<img class="invite-art" src="img/girafas.svg" alt="" width="200" height="311" loading="lazy">'
+    INVITE_CLS, INVITE_ART = 'invite', '<img class="invite-art" src="img/girafas-tchau.svg" alt="Duas girafas acenando um tchauzinho" width="320" height="320" loading="lazy">'
 growth = ''.join(f'<li><a href="turmas.html#{k}">{GIR}<div><span class="age">{a}</span><h3>{n}</h3><p>{d}</p></div></a></li>' for k, n, a, d in TURMAS)
 marquee_items = ''.join('<li>%s</li>' % a for a in ATIVIDADES)
 qcar = ''.join(f'<figure class="{"is-active" if i == 0 else ""}"><blockquote>{q}</blockquote><figcaption><b>{n}</b>Avaliação no Google</figcaption></figure>' for i, (q, n) in enumerate(QUOTES))
@@ -316,6 +316,7 @@ home = f'''
       </ul>
     </div>
     <div class="hero-collage">
+      <div class="gigi-hi" role="note"><p><b>Oi, eu sou a Gigi!</b> Seja bem-vindo ao Girafinhas.</p><span class="gigi-head"><img src="img/gigi.svg" alt="Gigi, a girafa mascote do Girafinhas" width="96" height="126"></span></div>
       {SPOTS}
       <div class="slides" data-slides>{"".join(HERO_SLIDES)}{hero_cap}
         <div class="slides-dots" role="tablist" aria-label="Fotos">{hero_dots}</div>
@@ -325,21 +326,6 @@ home = f'''
     </div>
   </div>
 </section>
-
-<section class="gigi-sec" aria-labelledby="quem-somos">
-  <div class="container gigi-grid">
-    <div class="gigi-fig" data-reveal><img class="gigi" src="img/gigi.svg" alt="Gigi, a girafa mascote do Girafinhas" width="260" height="340" loading="lazy"></div>
-    <div class="gigi-say" data-reveal>
-      <div class="bubble">
-        <span class="eyebrow" id="quem-somos">Boas-vindas</span>
-        <h2 class="bubble-title">Oi, eu sou a Gigi! <em>Que bom ter você aqui.</em></h2>
-        <p>No Girafinhas, cada criança é cuidada com carinho, aprende brincando e cresce com valores cristãos. Vem conhecer a nossa escola!</p>
-        <div class="actions"><a class="btn btn--primary" href="visita.html">Agendar uma visita</a><a class="link-arrow" href="escola.html">Nossa história</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section" aria-labelledby="dif">
   <div class="container">
     <div class="section-head section-head--row" data-reveal>
