@@ -392,10 +392,10 @@ home = f'''
   {INVITE_ART}
   {SPOTS}
   <div class="container" data-reveal>
-    <span class="eyebrow">Matrículas 2027</span>
-    <p class="gigi-greet gigi-greet--dark"><span class="gigi-av"><img src="img/gigi.svg" alt="" width="40" height="52"></span><span><b>Até breve!</b> A Gigi espera vocês.</span></p>
+    <div class="invite-copy"><span class="eyebrow">Matrículas 2027</span>
     <h2 id="conv">Venha conhecer o Girafinhas <em>de perto.</em></h2>
     <p>Agende uma visita presencial ou uma conversa on-line com a direção. A confirmação é feita pelo WhatsApp.</p>
+    </div>
     <div class="actions"><a class="btn btn--gold" href="visita.html">Agendar uma visita</a><a class="btn btn--ghost-light" href="{SABER}" target="_blank" rel="noopener">{I_WA}Quero saber mais</a></div>
   </div>
 </section>
