@@ -356,7 +356,7 @@ home = f'''
       {tab(2, 'Cuidado e segurança', '<div class="tab-body"><h3>Atenção de perto, todos os dias</h3><p>Cada criança é acompanhada pelo nome, com a família por perto.</p><ul class="ticks"><li><span><strong>Turmas pequenas</strong> e adaptação no tempo de cada criança</span></li><li><span><strong>Equipe treinada</strong> em primeiros socorros (Lei Lucas)</span></li><li><span><strong>App Diário Escola:</strong> agenda, comunicados e rotina do dia</span></li></ul></div>')}
       {tab(3, 'Espaço e comunidade', '<div class="tab-body"><h3>Um espaço novo, pensado para a primeira infância</h3><p>Desde agosto de 2026, a escola funciona em casa nova, no Jardim Riacho das Pedras.</p><ul class="ticks"><li><span><strong>Salas novas</strong> e espaço de brincar</span></li><li><span><strong>Espaço para festas</strong> nos fins de semana e recessos</span></li><li><span><strong>Mural da escola</strong> com comunicados e eventos</span></li></ul><p><a class="link-arrow" href="festas.html">Espaço para festas</a></p></div>')}
     </div>
-    <div class="proposta-photo" data-reveal>{photo('proposta', 'photo--45', 'photo--arch', reveal=False, sizes='(max-width:1020px) 100vw, 480px')}</div>
+    <div class="proposta-photo">{photo('proposta', 'photo--45', 'photo--arch', reveal=False, sizes='(max-width:1020px) 100vw, 480px')}</div>
   </div>
 </section>
 
