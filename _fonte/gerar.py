@@ -17,8 +17,8 @@ GSC = ''                                   # código de verificação do Google 
 
 # ------------------------------------------------------------------ Contato e links oficiais
 NOME = 'Colégio Cristão Girafinhas'
-WA = '553141123690'
-FONE = '(31) 4112-3690'
+WA = '5531984089026'
+FONE = '(31) 98408-9026'
 EMAIL = 'girafinhas.coordenacao@gmail.com'
 ENDERECO = 'Av. Riacho das Pedras, 568'
 BAIRRO = 'Jardim Riacho das Pedras'
@@ -165,6 +165,8 @@ FOOTER = f'''<footer class="site-footer">
   </div>
 </footer>'''
 
+GIGI_WELCOME = '<aside class="gigi-welcome" id="gigiWelcome" hidden aria-label="Mensagem de boas-vindas da Gigi"><button class="gw-close" type="button" aria-label="Fechar mensagem">×</button><div class="gw-bubble"><b>Oi, eu sou a Gigi! 👋</b><span>Seja muito bem-vindo ao Girafinhas. Posso te ajudar a agendar uma visita?</span><a class="gw-cta" href="visita.html">Agendar visita</a></div><img class="gw-img" src="img/gigi.svg" alt="" width="84" height="110"></aside>'
+
 WA_FLOAT = f'<a class="wa-float" href="{SABER}" target="_blank" rel="noopener" aria-label="Falar com a escola pelo WhatsApp">{I_WA}<span>Fale com a escola</span></a>'
 MOBILE_BAR = f'<div class="mobile-bar" id="mobileBar"><a class="btn btn--wa" href="{SABER}" target="_blank" rel="noopener">{I_WA}Quero saber mais</a><a class="btn btn--primary" href="visita.html">Agendar visita</a></div>'
 
@@ -173,7 +175,7 @@ ORG = {
     '@type': ['Preschool', 'LocalBusiness'], '@id': ORG_ID, 'name': NOME,
     'alternateName': 'Girafinhas', 'url': SITE, 'logo': SITE + 'img/logo.svg', 'image': SITE + 'img/og.jpg',
     'description': 'Educação infantil cristã em Contagem (MG), do berçário ao Infantil 5, com período integral das 6h40 às 18h40.',
-    'telephone': '+55-31-4112-3690', 'email': EMAIL,
+    'telephone': '+55-31-98408-9026', 'email': EMAIL,
     'address': {'@type': 'PostalAddress', 'streetAddress': ENDERECO, 'addressLocality': CIDADE,
                 'addressRegion': UF, 'postalCode': CEP, 'addressCountry': 'BR'},
     'areaServed': {'@type': 'City', 'name': 'Contagem'}, 'hasMap': MAPS,
@@ -235,6 +237,7 @@ def page(fname, title, desc, body, crumb=None, body_class='', ld_extra=None, pre
 </main>
 {FOOTER}
 {WA_FLOAT}
+{GIGI_WELCOME if fname == 'index.html' else ''}
 {'' if 'no-bar' in body_class else MOBILE_BAR}
 {scripts}<script src="site.js?v={V}" defer></script>
 </body>
@@ -712,7 +715,7 @@ duv = page_head('Dúvidas', 'Dúvidas frequentes', 'Perguntas <em>frequentes.</e
 </section>
 ''' + cta('A melhor resposta é conhecer de perto', 'Agende uma visita presencial ou uma reunião on-line.')
 page('duvidas.html', 'Dúvidas frequentes | Colégio Cristão Girafinhas, Contagem',
-     'Perguntas frequentes sobre matrícula, turmas, horários, adaptação e app da família no Colégio Cristão Girafinhas, em Contagem (MG). WhatsApp (31) 4112-3690.',
+     'Perguntas frequentes sobre matrícula, turmas, horários, adaptação e app da família no Colégio Cristão Girafinhas, em Contagem (MG). WhatsApp (31) 98408-9026.',
      duv, crumb='Dúvidas', ld_extra=faq_ld)
 
 # ================================================================== ÁREA DA FAMÍLIA

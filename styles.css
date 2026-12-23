@@ -993,3 +993,22 @@ main{overflow-x:clip}
   .site-footer{padding-block:clamp(32px,4vw,48px) 20px}
   .footer-logo img{height:60px}
 }
+
+/* Gigi recebendo as pessoas */
+.gigi-welcome{position:fixed;left:16px;bottom:16px;z-index:44;display:flex;align-items:flex-end;gap:0;max-width:min(380px,calc(100vw - 32px));opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.gigi-welcome.is-in{opacity:1;transform:none}
+.gigi-welcome[hidden]{display:none}
+.gw-img{width:84px;height:auto;flex:none;order:1;margin-left:-6px;filter:drop-shadow(0 10px 14px rgba(29,43,79,.25));transform-origin:50% 100%;animation:gigi-nod 3.5s ease-in-out infinite}
+.gw-bubble{position:relative;order:2;background:#fff;border-radius:20px;padding:16px 18px 16px;display:grid;gap:6px;box-shadow:0 18px 40px -16px rgba(29,43,79,.45);margin-bottom:28px;font-size:.92rem;color:var(--ink-2);line-height:1.4}
+.gw-bubble b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:var(--ink)}
+.gw-bubble::before{content:"";position:absolute;left:-7px;bottom:24px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gw-cta{justify-self:start;margin-top:4px;padding:8px 16px;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:.88rem}
+.gw-close{position:absolute;top:-10px;right:-6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.1rem;line-height:1;cursor:pointer;order:3}
+@media (max-width:820px){.gigi-welcome{bottom:82px;left:10px}.gw-img{width:68px}}
+@media (prefers-reduced-motion:reduce){.gw-img{animation:none}.gigi-welcome{transition:none}}
+.gigi-greet > span:last-child{min-width:0}
+@media (max-width:600px){
+  .gigi-greet{border-radius:28px;width:100%}
+  .gw-bubble > span{display:none}
+  .gigi-welcome{max-width:calc(100vw - 20px)}
+}

@@ -1,7 +1,7 @@
 /* Colégio Cristão Girafinhas — interações do site */
 (function(){
   'use strict';
-  var WA_NUM='553141123690';
+  var WA_NUM='5531984089026';
   function wa(text){return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(text)}
   function $(id){return document.getElementById(id)}
   function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel))}
@@ -232,4 +232,12 @@
       io.observe(el);
     });
   }else{rv.forEach(function(el){el.classList.add('in')})}
+})();
+(function(){
+  var gw=document.getElementById('gigiWelcome');if(!gw)return;
+  try{if(sessionStorage.getItem('gigiOi'))return}catch(e){}
+  function close(){gw.classList.remove('is-in');setTimeout(function(){gw.hidden=true},400);try{sessionStorage.setItem('gigiOi','1')}catch(e){}}
+  gw.querySelector('.gw-close').addEventListener('click',close);
+  gw.querySelector('.gw-cta').addEventListener('click',function(){try{sessionStorage.setItem('gigiOi','1')}catch(e){}});
+  setTimeout(function(){gw.hidden=false;requestAnimationFrame(function(){gw.classList.add('is-in')});setTimeout(close,9000)},1800);
 })();
