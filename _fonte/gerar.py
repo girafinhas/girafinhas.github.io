@@ -300,7 +300,7 @@ hero_dots = ''.join('<button type="button" role="tab" aria-label="Foto %d" aria-
 if os.path.exists(os.path.join(ROOT, 'img', 'fotos', 'convite.webp')):
     INVITE_CLS, INVITE_ART = 'invite invite--photo', photo('convite', 'photo--169', reveal=False, sizes='100vw')
 else:
-    INVITE_CLS, INVITE_ART = 'invite', '<div class="invite-art bye"><p>Tchau, até breve!</p><img src="img/gigi.svg" alt="Gigi, a girafa mascote, dando tchau" width="240" height="314" loading="lazy"></div>'
+    INVITE_CLS, INVITE_ART = 'invite', ''
 growth = ''.join(f'<li><a href="turmas.html#{k}">{GIR}<div><span class="age">{a}</span><h3>{n}</h3><p>{d}</p></div></a></li>' for k, n, a, d in TURMAS)
 marquee_items = ''.join('<li>%s</li>' % a for a in ATIVIDADES)
 qcar = ''.join(f'<figure class="{"is-active" if i == 0 else ""}"><blockquote>{q}</blockquote><figcaption><b>{n}</b>Avaliação no Google</figcaption></figure>' for i, (q, n) in enumerate(QUOTES))
@@ -393,6 +393,7 @@ home = f'''
   {SPOTS}
   <div class="container" data-reveal>
     <span class="eyebrow">Matrículas 2027</span>
+    <p class="gigi-greet gigi-greet--dark"><span class="gigi-av"><img src="img/gigi.svg" alt="" width="40" height="52"></span><span><b>Até breve!</b> A Gigi espera vocês.</span></p>
     <h2 id="conv">Venha conhecer o Girafinhas <em>de perto.</em></h2>
     <p>Agende uma visita presencial ou uma conversa on-line com a direção. A confirmação é feita pelo WhatsApp.</p>
     <div class="actions"><a class="btn btn--gold" href="visita.html">Agendar uma visita</a><a class="btn btn--ghost-light" href="{SABER}" target="_blank" rel="noopener">{I_WA}Quero saber mais</a></div>
