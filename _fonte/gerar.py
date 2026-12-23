@@ -104,7 +104,7 @@ def photo(slot, ratio='photo--43', cls='', lazy=True, sizes='(max-width:1020px) 
         name, cap = fallback, ('<figcaption>Imagem ilustrativa</figcaption>' if MOSTRAR_ROTULO else '')
     w, h = _size('img/%s.webp' % name)
     sm = 'img/%s-sm.webp' % name
-    srcset = (' srcset="%s 800w, img/%s.webp %dw" sizes="%s"' % (sm, name, w, sizes)) if os.path.exists(os.path.join(ROOT, sm)) else ''
+    srcset = (' srcset="%s 1400w, img/%s.webp %dw" sizes="%s"' % (sm, name, w, sizes)) if os.path.exists(os.path.join(ROOT, sm)) else ''
     load = ' fetchpriority="high"' if priority else (' loading="lazy"' if lazy else '')
     rv = ' data-reveal="img"' if reveal else ''
     return ('<figure class="photo %s %s"%s><img src="img/%s.webp"%s width="%d" height="%d" alt="%s" decoding="async"%s>%s</figure>'
@@ -116,7 +116,7 @@ def slide(slot, active=False, priority=False):
     name = 'fotos/' + slot if real else fallback
     w, h = _size('img/%s.webp' % name)
     load = ' fetchpriority="high"' if priority else ' loading="lazy"'
-    return ('<figure class="slide%s"><img src="img/%s.webp" srcset="img/%s-sm.webp 800w, img/%s.webp %dw" sizes="(max-width:1020px) 92vw, 46vw" width="%d" height="%d" alt="%s" decoding="async"%s></figure>'
+    return ('<figure class="slide%s"><img src="img/%s.webp" srcset="img/%s-sm.webp 1400w, img/%s.webp %dw" sizes="(max-width:1020px) 92vw, 46vw" width="%d" height="%d" alt="%s" decoding="async"%s></figure>'
             % (' is-active' if active else '', name, name, name, w, w, h, alt, load)), real
 
 # ------------------------------------------------------------------ Estrutura comum
@@ -421,7 +421,7 @@ home = f'''
   </div>
 </section>
 '''
-preload_hero = '<link rel="preload" as="image" href="img/%s.webp" imagesrcset="img/%s-sm.webp 800w, img/%s.webp %dw" imagesizes="(max-width:1020px) 92vw, 46vw" fetchpriority="high">\n' % (
+preload_hero = '<link rel="preload" as="image" href="img/%s.webp" imagesrcset="img/%s-sm.webp 1400w, img/%s.webp %dw" imagesizes="(max-width:1020px) 92vw, 46vw" fetchpriority="high">\n' % (
     ('fotos/hero-1',) * 3 + (_size('img/fotos/hero-1.webp')[0],) if real1 else ('sorrindo',) * 3 + (_size('img/sorrindo.webp')[0],))
 page('index.html', 'Colégio Cristão Girafinhas | Educação infantil em Contagem/MG',
      'Educação infantil cristã em Contagem (MG): berçário ao Infantil 5, integral das 6h40 às 18h40, no Jardim Riacho das Pedras. Matrículas 2027 abertas.',
