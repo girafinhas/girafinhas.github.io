@@ -294,7 +294,7 @@ DATAS = [('Festa das Nações', 'Culturas do mundo'), ('7 de Setembro', 'Civismo
 s1, real1 = slide('hero-1', True, True)
 s2, real2 = slide('hero-2')
 s3, real3 = slide('hero-3')
-HERO_SLIDES = [s1, s2] + ([s3] if real3 else [])      # a 3ª entra quando houver foto real
+HERO_SLIDES = [s1]      # foto fixa, sem carrossel
 hero_cap = '' if (real1 and real2 or not MOSTRAR_ROTULO) else '<span class="tag-ilustrativa">Imagens ilustrativas</span>'
 hero_dots = ''.join('<button type="button" role="tab" aria-label="Foto %d" aria-selected="%s"></button>' % (i + 1, 'true' if i == 0 else 'false') for i in range(len(HERO_SLIDES)))
 if os.path.exists(os.path.join(ROOT, 'img', 'fotos', 'convite.webp')):
@@ -310,19 +310,13 @@ home = f'''
   <div class="container hero-grid">
     <div class="hero-copy intro">
       <p class="gigi-greet"><span class="gigi-av"><img src="img/gigi.svg" alt="" width="40" height="52"></span><span><b>Oi, eu sou a Gigi!</b> Seja bem-vindo ao Girafinhas.</span></p>
-      <span class="eyebrow">Educação infantil cristã · Contagem/MG</span>
       <h1>Cuidar, ensinar e preparar <em>para a vida.</em></h1>
-      <p class="lead">Do berçário ao Infantil 5, um lugar onde cada criança é conhecida pelo nome, cresce com valores e aprende brincando.</p>
+      <p class="lead">Educação infantil cristã, do berçário ao Infantil 5.</p>
       <div class="actions hero-actions"><a class="btn btn--primary" href="visita.html">Agendar uma visita</a><a class="btn btn--ghost" href="escola.html">Conheça nossa escola</a></div>
-      <ul class="hero-proof">
-        <li><a class="rating" href="depoimentos.html"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9</b><span>82 avaliações no Google</span></a></li>
-        <li><span class="spot" aria-hidden="true"></span>Integral das 6h40 às 18h40</li>
-      </ul>
     </div>
     <div class="hero-collage">
       {SPOTS}
       <div class="slides" data-slides>{"".join(HERO_SLIDES)}{hero_cap}
-        <div class="slides-dots" role="tablist" aria-label="Fotos">{hero_dots}</div>
       </div>
     </div>
   </div>
@@ -337,9 +331,6 @@ home = f'''
       <li data-reveal><h3>Educação cristã no dia a dia</h3><p>Histórias bíblicas, oração e valores vividos na rotina, com respeito e afeto.</p></li>
       <li data-reveal><h3>Uma turma para cada fase</h3><p>Do berçário ao Infantil 5, com turmas separadas por faixa etária.</p></li>
       <li data-reveal><h3>Integral das 6h40 às 18h40</h3><p>Refeições, descanso e atividades. Também há opção de meio período.</p></li>
-      <li data-reveal><h3>Equipe preparada</h3><p>Treinamento em primeiros socorros conforme a Lei Lucas.</p></li>
-      <li data-reveal><h3>Família sempre por perto</h3><p>Agenda, comunicados e rotina do dia no app Diário Escola.</p></li>
-      <li data-reveal><h3>Espaço novo</h3><p>Desde agosto de 2026, em casa nova no Jardim Riacho das Pedras.</p></li>
     </ol>
   </div>
 </section>
@@ -367,7 +358,6 @@ home = f'''
       <a class="link-arrow" href="turmas.html">Turmas e rotina</a>
     </div>
     <ul class="growth" data-reveal="grow">{growth}</ul>
-    <p class="growth-note" data-reveal><span><strong>Integral</strong> das 6h40 às 18h40 · <strong>Meio período</strong> pela manhã ou à tarde</span><a class="link" href="visita.html">Consultar vagas para 2027</a></p>
   </div>
 </section>
 
@@ -376,23 +366,11 @@ home = f'''
     <div class="m-text" data-reveal>
       <div class="stack"><span class="eyebrow">Estrutura</span><h2 id="est">Um espaço novo, <em>pensado para eles</em></h2>
       <p class="muted">Ambientes claros, organizados e seguros para cada fase da primeira infância.</p></div>
-      <ul class="spaces">
-        <li><span>Salas novas</span><span>organizadas por turma</span></li>
-        <li><span>Espaço de brincar</span><span>movimento e brincadeira</span></li>
-        <li><span>Espaço para festas</span><span>fins de semana e recessos</span></li>
-      </ul>
     </div>
     <div class="m-a">{photo('bercario', 'photo--45', sizes='(max-width:1020px) 100vw, 40vw')}</div>
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="exp">
-  <div class="container"><div class="section-head" data-reveal><span class="eyebrow">Experiências</span><h2 id="exp">Aprender brincando, <em>todos os dias</em></h2></div></div>
-  <div class="marquee" aria-label="Atividades"><div class="marquee-track"><ul>{marquee_items}</ul><ul aria-hidden="true">{marquee_items}</ul></div></div>
-  <div class="container">
-    <ul class="dates">{''.join(f'<li data-reveal><small>{s}</small><b>{d}</b></li>' for d, s in DATAS)}</ul>
-  </div>
-</section>
 
 <section class="section section--paper" aria-labelledby="voz">
   <div class="container voices">
