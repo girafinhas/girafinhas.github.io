@@ -1012,3 +1012,5 @@ main{overflow-x:clip}
   .gw-bubble > span{display:none}
   .gigi-welcome{max-width:calc(100vw - 20px)}
 }
+.slides .slide:only-of-type{opacity:1!important}
+.slides .slide:only-of-type img{transform:none!important;animation:none!important}

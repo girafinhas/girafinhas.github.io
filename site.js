@@ -195,6 +195,7 @@
   /* Fotos do topo que se revezam */
   $$('[data-slides]').forEach(function(box){
     var slides=$$('.slide',box),dots=$$('.slides-dots button',box),i=0,timer;
+    if(slides.length<2)return;
     function show(n){slides[i].classList.remove('is-active');dots[i].setAttribute('aria-selected','false');i=n;slides[i].classList.add('is-active');dots[i].setAttribute('aria-selected','true')}
     function start(){if(still)return;clearInterval(timer);timer=setInterval(function(){show((i+1)%slides.length)},6000)}
     dots.forEach(function(d,n){d.addEventListener('click',function(){show(n);start()})});
