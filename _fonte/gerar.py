@@ -309,6 +309,7 @@ home = f'''
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy intro">
+      <p class="gigi-greet"><span class="gigi-av"><img src="img/gigi.svg" alt="" width="40" height="52"></span><span><b>Oi, eu sou a Gigi!</b> Seja bem-vindo ao Girafinhas.</span></p>
       <span class="eyebrow">Educação infantil cristã · Contagem/MG</span>
       <h1>Cuidar, ensinar e preparar <em>para a vida.</em></h1>
       <p class="lead">Do berçário ao Infantil 5, um lugar onde cada criança é conhecida pelo nome, cresce com valores e aprende brincando.</p>
@@ -319,7 +320,6 @@ home = f'''
       </ul>
     </div>
     <div class="hero-collage">
-      <div class="gigi-hi" role="note"><p><b>Oi, eu sou a Gigi!</b> Seja bem-vindo ao Girafinhas.</p><span class="gigi-head"><img src="img/gigi.svg" alt="Gigi, a girafa mascote do Girafinhas" width="96" height="126"></span></div>
       {SPOTS}
       <div class="slides" data-slides>{"".join(HERO_SLIDES)}{hero_cap}
         <div class="slides-dots" role="tablist" aria-label="Fotos">{hero_dots}</div>
@@ -382,9 +382,7 @@ home = f'''
         <li><span>Espaço para festas</span><span>fins de semana e recessos</span></li>
       </ul>
     </div>
-    <div class="m-a">{photo('sala', 'photo--45', sizes='(max-width:1020px) 100vw, 56vw')}</div>
-    <div class="m-b">{photo('bercario', 'photo--11', sizes='(max-width:1020px) 50vw, 24vw')}</div>
-    <div class="m-c">{photo('patio', 'photo--23', sizes='(max-width:1020px) 50vw, 16vw')}</div>
+    <div class="m-a">{photo('bercario', 'photo--45', sizes='(max-width:1020px) 100vw, 40vw')}</div>
   </div>
 </section>
 

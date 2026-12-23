@@ -951,3 +951,17 @@ main{overflow-x:clip}
   .proposta-photo{align-self:start}
   .proposta-photo .photo{height:560px;min-height:0;width:100%;max-width:460px;margin-left:auto}
 }
+
+/* Gigi: cumprimento ao lado do texto principal */
+.gigi-greet{display:inline-flex;align-items:center;gap:12px;margin:0;padding:6px 18px 6px 6px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.92rem;color:var(--ink-2);box-shadow:0 8px 20px -14px rgba(29,43,79,.35);justify-self:start;width:max-content;max-width:100%}
+.gigi-greet b{color:var(--ink);font-weight:700}
+.gigi-av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);overflow:hidden;display:block}
+.gigi-av img{width:34px;height:auto;margin:6px auto 0;display:block;animation:gigi-nod 4s ease-in-out infinite;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.gigi-av img{animation:none}}
+@media (max-width:600px){.gigi-greet{font-size:.84rem;padding-right:14px}}
+/* Estrutura: uma foto só */
+@media (min-width:821px){
+  .mosaic .m-text{grid-column:1 / span 5;grid-row:1;align-self:center;padding-bottom:0}
+  .mosaic .m-a{grid-column:7 / -1;grid-row:1}
+  .mosaic .m-a .photo{min-height:0;aspect-ratio:4/5;max-height:560px;margin-left:auto}
+}
