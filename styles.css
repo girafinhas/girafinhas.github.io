@@ -1022,3 +1022,9 @@ main{overflow-x:clip}
   .mosaic .m-a .photo{aspect-ratio:5/4;max-height:440px}
   .mosaic .m-a{align-self:center}
 }
+/* Mapa menor */
+.visit-grid{align-items:center;grid-template-columns:6fr 6fr}
+.visit-grid .map{min-height:0;height:340px;align-self:center}
+.visit-grid .map iframe{height:100%}
+.visit-grid .info li{padding-block:12px}
+@media (max-width:820px){.visit-grid .map{height:260px}}
