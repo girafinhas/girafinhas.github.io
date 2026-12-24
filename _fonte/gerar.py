@@ -7,10 +7,11 @@ Fotos reais: salve em img/fotos/ com o nome da vaga (ex.: img/fotos/hero-1.jpg).
 Ao rodar o gerador, a foto é convertida para .webp (grande e pequena) e passa a ser usada
 no lugar da imagem ilustrativa, sem o selo "Imagem ilustrativa". Veja a lista de vagas em FOTOS.
 """
-import os, json, glob, urllib.parse, datetime
+import re, os, json, glob, urllib.parse, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '50'                                   # versão dos arquivos estáticos (limpa o cache)
+import time as _t
+V = _t.strftime('%Y%m%d%H%M')                # muda a cada geração: limpa o cache dos visitantes
 SITE = 'https://girafinhas.github.io/'
 HOJE = datetime.date.today().isoformat()
 GSC = ''                                   # código de verificação do Google Search Console (opcional)
@@ -243,6 +244,7 @@ def page(fname, title, desc, body, crumb=None, body_class='', ld_extra=None, pre
 </body>
 </html>
 '''
+    html = re.sub(r"(img/[\w\-/]+\.webp)(?=[ \"])", lambda m: m.group(1) + "?v=" + V, html)
     open(os.path.join(ROOT, fname), 'w', encoding='utf-8').write(html)
     if fname != '404.html':
         PAGES.append((url, '1.0' if fname == 'index.html' else ('0.9' if fname in ('visita.html', 'turmas.html', 'escola.html') else '0.7')))

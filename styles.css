@@ -1014,3 +1014,11 @@ main{overflow-x:clip}
 }
 .slides .slide:only-of-type{opacity:1!important}
 .slides .slide:only-of-type img{transform:none!important;animation:none!important}
+/* Ajustes finos */
+.growth{height:clamp(300px,28vw,380px)}
+.growth li:nth-child(1) a{--h:58%}.growth li:nth-child(2) a{--h:66%}.growth li:nth-child(3) a{--h:74%}
+.growth li:nth-child(4) a{--h:82%}.growth li:nth-child(5) a{--h:91%}.growth li:nth-child(6) a{--h:100%}
+@media (min-width:821px){
+  .mosaic .m-a .photo{aspect-ratio:5/4;max-height:440px}
+  .mosaic .m-a{align-self:center}
+}
